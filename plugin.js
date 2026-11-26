@@ -190,7 +190,7 @@ var plugins = (() => {
   font-size: var(--tps-fs-body);
   line-height: var(--tps-lh-base);
   color: var(--tps-text);
-  padding: 0 var(--tps-space-5) var(--tps-space-7);
+  padding: 0 var(--tps-panel-pad-x, var(--tps-space-5)) var(--tps-space-7);
   width: 100%;
   height: 100%;
   box-sizing: border-box;
@@ -1502,6 +1502,81 @@ var plugins = (() => {
   white-space: nowrap;
 }
 
+/* \u2500\u2500 Keyboard shortcut rows (keyRow) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+
+.tps-key-name { min-width: 0; }
+
+.tps-key-desc {
+  font-size: var(--tps-fs-hint);
+  color: var(--tps-text-muted);
+  white-space: normal;
+}
+
+.tps-key-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tps-space-1);
+}
+
+.tps-key-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  height: var(--tps-control-h-sm);
+  padding: 0 var(--tps-space-3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  font-size: var(--tps-fs-button);
+  color: var(--tps-text);
+  background: var(--tps-bg-input);
+  border: 1px solid var(--tps-divider);
+  border-radius: var(--tps-radius-sm);
+  cursor: pointer;
+  transition: border-color var(--tps-dur-fast) var(--tps-ease-out),
+              background-color var(--tps-dur-fast) var(--tps-ease-out),
+              color var(--tps-dur-fast) var(--tps-ease-out);
+}
+
+.tps-key-chip:hover { border-color: var(--tps-border); }
+
+.tps-key-chip--unbound { color: var(--tps-text-faint); font-style: italic; }
+
+.tps-key-chip[data-capturing="true"] {
+  background: var(--tps-accent-soft);
+  border-color: var(--tps-accent);
+  color: var(--tps-accent);
+  outline: 2px solid var(--tps-accent);
+  outline-offset: 2px;
+}
+
+.tps-key-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tps-control-h-sm);
+  height: var(--tps-control-h-sm);
+  padding: 0;
+  font-size: var(--tps-fs-button);
+  line-height: 1;
+  color: var(--tps-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--tps-radius-sm);
+  cursor: pointer;
+}
+
+.tps-key-clear:hover {
+  color: var(--tps-text);
+  background: var(--tps-bg-hover);
+  border-color: var(--tps-divider);
+}
+
+.tps-key-chip:focus-visible,
+.tps-key-clear:focus-visible {
+  outline: 2px solid var(--tps-accent);
+  outline-offset: 2px;
+}
+
 /* \u2500\u2500 Tabs / segmented control \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 
 .tps-tabs {
@@ -1611,6 +1686,43 @@ var plugins = (() => {
   border-radius: var(--tps-radius-lg);
   background: var(--tps-bg-input);
   border: 1px solid var(--tps-divider);
+}
+
+/* \u2500\u2500 Narrow panels (phones, narrow windows) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+
+/* Side padding is one variable so phones can reclaim the gutter. 12px stays
+   clear of the -10px / -12px row bleed some plugin rows use. */
+@media (max-width: 640px) {
+  .tps-panel.tps-panel { --tps-panel-pad-x: var(--tps-space-3); }
+
+  /* Labels wrap instead of ellipsizing, so "Previous day" is readable. */
+  .tps-list-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  /* Icon-less rows (keyRow) drop the empty 18px icon slot and its gap. */
+  .tps-list-row:has(> :first-child:empty),
+  .tps-list-header:has(> :first-child:empty) {
+    grid-template-columns: 0 minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+  .tps-list-row:has(> :first-child:empty) > .tps-list-name { padding-right: var(--tps-space-3); }
+
+  .tps-key-chip { min-width: 72px; }
+  .tps-num-grid { grid-template-columns: minmax(0, 1fr); }
+  .tps-tabs { flex-wrap: wrap; max-width: 100%; }
+}
+
+/* Touch screens get finger-sized controls. */
+@media (pointer: coarse) {
+  .tps-panel.tps-panel {
+    --tps-control-h-sm: 36px;
+    --tps-control-h-md: 40px;
+    --tps-num-step-w:   36px;
+  }
 }
 `;
 
@@ -3331,7 +3443,11 @@ ${report}
     }
     if (conf.ver === void 0 && conf.custom === void 0) return;
     const hasStubName = typeof conf.name !== "string" || !conf.name.trim() || STUB_NAMES.includes(conf.name.trim());
-    const missingRepo = identity.sourceRepo && conf.__source_repo === void 0;
+    const staleRepo = !!identity.sourceRepo && Array.isArray(identity.legacySourceRepos) && identity.legacySourceRepos.includes(
+      /** @type {string} */
+      conf.__source_repo
+    );
+    const missingRepo = !!identity.sourceRepo && (conf.__source_repo === void 0 || staleRepo);
     if (!hasStubName && !missingRepo) return;
     try {
       let ws = "default";
@@ -4023,7 +4139,7 @@ ${report}
   __name(createSettingsStore, "createSettingsStore");
 
   // plugin.js
-  var PLUGIN_VERSION = "1.4.8";
+  var PLUGIN_VERSION = "1.4.9";
   var ROOT_CLASS = "plg-collection-colors";
   var COLORS_CHANGED_EVENT = "collection-colors:changed";
   var PANEL_TYPE = "settings";

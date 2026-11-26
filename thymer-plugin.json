@@ -1,0 +1,14 @@
+{
+	"id": "akaready.collection-colors",
+	"name": "Collection Colors",
+	"author": "@akaready",
+	"version": "1.4.9",
+	"type": "global",
+	"description": "Color collection icons and labels in the sidebar. One install, applies to every collection.",
+	"homepage": "https://github.com/akaready/thymer-collection-colors",
+	"screenshot": "collection-colors.png",
+	"files": {
+		"config": "plugin.json",
+		"js": "plugin.js"
+	}
+}
